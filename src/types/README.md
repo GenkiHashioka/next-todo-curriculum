@@ -475,7 +475,7 @@ if (response.success) {
 ### 型定義のテスト
 
 ```typescript
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect } from '@jest/globals';
 import { createUserSchema, CreateUserValidation } from '@/types';
 
 describe('User Validation Types', () => {
