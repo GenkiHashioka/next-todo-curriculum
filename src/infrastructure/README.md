@@ -32,6 +32,7 @@ src/infrastructure/
 データベース接続とクエリ実行のインフラストラクチャを提供します。
 
 #### `connection.ts`
+
 - **目的**: PostgreSQLデータベースへの接続管理
 - **主要機能**:
   - コネクションプール管理
@@ -53,6 +54,7 @@ const result = await database.query('SELECT * FROM users WHERE id = $1', [userId
 ドメイン層のリポジトリインターフェースの具体的な実装を提供します。
 
 #### `PostgresUserRepository.ts`
+
 - **目的**: ユーザーデータの永続化とクエリ
 - **実装インターフェース**: `UserRepository`
 - **主要機能**:
@@ -66,6 +68,7 @@ const result = await database.query('SELECT * FROM users WHERE id = $1', [userId
 - **セキュリティ機能**: SQLインジェクション対策、パスワード保護、ユーザー認証
 
 #### `PostgresTodoRepository.ts`
+
 - **目的**: ToDoタスクデータの永続化とクエリ
 - **実装インターフェース**: `TodoRepository`
 - **主要機能**:
@@ -79,6 +82,7 @@ const result = await database.query('SELECT * FROM users WHERE id = $1', [userId
 - **データ整合性**: 外部キー制約、トランザクション制御、論理削除サポート
 
 #### `__tests__/` - ユニットテストスイート
+
 - **目的**: リポジトリ層の包括的なテスト
 - **テスト対象**:
   - `PostgresUserRepository.test.ts`: 21テストケース、99.55%カバレッジ
@@ -112,7 +116,7 @@ class PostgresUserRepository implements UserRepository {
   async findById(id: string): Promise<User | null> {
     // PostgreSQL固有の実装
   }
-  
+
   async findByUsername(username: string): Promise<User | null> {
     // PostgreSQL固有の実装
   }
@@ -163,6 +167,7 @@ try {
 ## セキュリティ考慮事項
 
 ### 1. SQLインジェクション対策
+
 ```typescript
 // パラメータ化クエリの使用
 const query = 'SELECT * FROM users WHERE username = $1';
@@ -170,12 +175,14 @@ const result = await database.query(query, [username]);
 ```
 
 ### 2. パスワードセキュリティ
+
 ```typescript
 // bcryptによるハッシュ化
 const hashedPassword = await bcrypt.hash(password, 10);
 ```
 
 ### 3. データアクセス制御
+
 ```typescript
 // ユーザー別データ分離
 const query = 'SELECT * FROM todos WHERE user_id = $1';
@@ -206,14 +213,14 @@ describe('PostgresUserRepository', () => {
     const user = await repository.findByUsername('testuser');
     expect(user).toBeDefined();
   });
-  
+
   it('should create user with hashed password', async () => {
     const repository = new PostgresUserRepository();
     const input = {
       username: 'newuser',
       password: 'password123',
       role: UserRole.USER,
-      createdBy: 'admin'
+      createdBy: 'admin',
     };
     const user = await repository.create(input);
     expect(user.passwordHash).not.toBe('password123');
@@ -222,6 +229,7 @@ describe('PostgresUserRepository', () => {
 ```
 
 #### テスト実行方法
+
 ```bash
 # 個別テスト実行
 npm test -- PostgresUserRepository.test.ts
@@ -235,6 +243,7 @@ npm run test:coverage -- __tests__
 ```
 
 #### テストカバレッジ
+
 - **PostgresUserRepository**: 21テスト、99.55%カバレッジ
 - **PostgresTodoRepository**: 19テスト、100%カバレッジ
 
@@ -248,11 +257,11 @@ class MongoUserRepository implements UserRepository {
   async findById(id: string): Promise<User | null> {
     // MongoDB固有の実装
   }
-  
+
   async findByUsername(username: string): Promise<User | null> {
     // MongoDB固有の実装
   }
-  
+
   async create(input: CreateUserInput): Promise<User> {
     // MongoDB固有の実装
   }
