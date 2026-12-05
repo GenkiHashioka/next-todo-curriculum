@@ -31,6 +31,7 @@ src/lib/__tests__/
 **目的**: JWT認証ミドルウェアの包括的テスト
 
 **テスト範囲**:
+
 - 有効なJWTトークンの認証成功
 - 無効なトークンの認証失敗
 - Authorizationヘッダーの抽出
@@ -38,13 +39,14 @@ src/lib/__tests__/
 - エラーハンドリング
 
 **主要テストケース**:
+
 ```typescript
 describe('AuthMiddleware', () => {
-  it('有効なトークンで認証が成功する')
-  it('無効なトークンで認証が失敗する')
-  it('Authorizationヘッダーが無い場合の処理')
-  it('不正な形式のトークンの拒否')
-  it('JWT検証エラーの適切な処理')
+  it('有効なトークンで認証が成功する');
+  it('無効なトークンで認証が失敗する');
+  it('Authorizationヘッダーが無い場合の処理');
+  it('不正な形式のトークンの拒否');
+  it('JWT検証エラーの適切な処理');
 });
 ```
 
@@ -55,6 +57,7 @@ describe('AuthMiddleware', () => {
 **目的**: 依存性注入コンテナのSingletonパターンとインスタンス管理のテスト
 
 **テスト範囲**:
+
 - Singletonパターンの実装検証
 - 依存関係の正しい注入
 - インスタンス初期化の確認
@@ -62,13 +65,14 @@ describe('AuthMiddleware', () => {
 - 全サービスの適切な生成
 
 **主要テストケース**:
+
 ```typescript
 describe('Container', () => {
-  it('Singleton インスタンスが正しく動作する')
-  it('同じインスタンスが返される')
-  it('全ての依存関係が正しく注入される')
-  it('リポジトリが正しく初期化される')
-  it('ユースケースが正しく初期化される')
+  it('Singleton インスタンスが正しく動作する');
+  it('同じインスタンスが返される');
+  it('全ての依存関係が正しく注入される');
+  it('リポジトリが正しく初期化される');
+  it('ユースケースが正しく初期化される');
 });
 ```
 
@@ -79,6 +83,7 @@ describe('Container', () => {
 **目的**: JWT トークンの生成・検証・解析機能のテスト
 
 **テスト範囲**:
+
 - トークン生成の成功
 - 様々なユーザーロールでの生成
 - トークン検証の成功・失敗
@@ -86,13 +91,14 @@ describe('Container', () => {
 - ヘッダー抽出の動作
 
 **主要テストケース**:
+
 ```typescript
 describe('JWTService', () => {
-  it('有効なユーザーでトークンを生成する')
-  it('管理者ユーザーでトークンを生成する')
-  it('有効なトークンの検証が成功する')
-  it('無効なトークンの検証が失敗する')
-  it('Bearerトークンの抽出が正しく動作する')
+  it('有効なユーザーでトークンを生成する');
+  it('管理者ユーザーでトークンを生成する');
+  it('有効なトークンの検証が成功する');
+  it('無効なトークンの検証が失敗する');
+  it('Bearerトークンの抽出が正しく動作する');
 });
 ```
 
@@ -103,6 +109,7 @@ describe('JWTService', () => {
 **目的**: API レスポンスヘルパー関数の統一形式とHTTPステータスコードのテスト
 
 **テスト範囲**:
+
 - 成功レスポンス (200 OK) の生成
 - エラーレスポンス (400, 401, 403, 404, 500) の生成
 - レスポンス形式の検証
@@ -110,14 +117,15 @@ describe('JWTService', () => {
 - レガシーサポートの動作
 
 **主要テストケース**:
+
 ```typescript
 describe('Response Helpers', () => {
-  it('成功レスポンスを正しく生成する')
-  it('バリデーションエラーレスポンスを生成する')
-  it('認証エラーレスポンスを生成する')
-  it('認可エラーレスポンスを生成する')
-  it('Not Foundエラーレスポンスを生成する')
-  it('内部サーバーエラーレスポンスを生成する')
+  it('成功レスポンスを正しく生成する');
+  it('バリデーションエラーレスポンスを生成する');
+  it('認証エラーレスポンスを生成する');
+  it('認可エラーレスポンスを生成する');
+  it('Not Foundエラーレスポンスを生成する');
+  it('内部サーバーエラーレスポンスを生成する');
 });
 ```
 
@@ -128,6 +136,7 @@ describe('Response Helpers', () => {
 **目的**: バリデーション再エクスポートモジュールの後方互換性とエイリアス機能のテスト
 
 **テスト範囲**:
+
 - 型定義の再エクスポート
 - スキーマの再エクスポート
 - レガシーエイリアスの動作
@@ -135,12 +144,13 @@ describe('Response Helpers', () => {
 - 元モジュールとの一致性
 
 **主要テストケース**:
+
 ```typescript
 describe('Validation Module', () => {
-  it('CreateTodoValidation 型が正しく再エクスポートされている')
-  it('createTodoSchema が正しく再エクスポートされている')
-  it('レガシーエイリアスが正常に動作する')
-  it('元の types/validation と同じオブジェクトを返す')
+  it('CreateTodoValidation 型が正しく再エクスポートされている');
+  it('createTodoSchema が正しく再エクスポートされている');
+  it('レガシーエイリアスが正常に動作する');
+  it('元の types/validation と同じオブジェクトを返す');
 });
 ```
 
@@ -149,11 +159,13 @@ describe('Validation Module', () => {
 ## テスト実行
 
 ### 全テスト実行
+
 ```bash
 npm test src/lib/__tests__
 ```
 
 ### 個別テスト実行
+
 ```bash
 # 認証ミドルウェアのみ
 npm test src/lib/__tests__/auth-middleware.test.ts
@@ -172,6 +184,7 @@ npm test src/lib/__tests__/validation.test.ts
 ```
 
 ### カバレッジ付きテスト
+
 ```bash
 npm test -- --coverage src/lib/__tests__
 ```
@@ -179,17 +192,19 @@ npm test -- --coverage src/lib/__tests__
 ## テスト環境設定
 
 ### Jest 設定
+
 - **フレームワーク**: Jest
 - **環境**: Node.js with polyfills
 - **TypeScript**: ts-jest
 - **モック**: jest.mock()
 
 ### グローバル設定 (jest.setup.ts)
+
 ```typescript
 // Web API polyfills
-Object.assign(global, { 
-  TextDecoder, 
-  TextEncoder 
+Object.assign(global, {
+  TextDecoder,
+  TextEncoder,
 });
 
 // jose ライブラリのモック
@@ -197,6 +212,7 @@ jest.mock('jose');
 ```
 
 ### 環境変数
+
 ```bash
 # テスト環境用の環境変数
 NODE_ENV=test
@@ -206,21 +222,25 @@ JWT_SECRET=test-secret-key
 ## モック戦略
 
 ### 1. 外部ライブラリ
+
 - **jose**: JWT operations
 - **next/server**: NextResponse
 - **bcryptjs**: Password hashing
 
 ### 2. インフラストラクチャ
+
 - **Database Connection**: PostgreSQL接続
 - **Repositories**: データアクセス層
 
 ### 3. ビジネスロジック
+
 - **Use Cases**: アプリケーションロジック
 - **Services**: 外部サービス連携
 
 ## テストデータ
 
 ### サンプルユーザー
+
 ```typescript
 const mockUser: JWTPayload = {
   userId: 'user-123',
@@ -237,27 +257,32 @@ const adminUser: User = {
 ```
 
 ### サンプルリクエスト
+
 ```typescript
-const createMockRequest = (headers: Record<string, string> = {}) => ({
-  headers: {
-    get: jest.fn((name: string) => headers[name.toLowerCase()] || null),
-  },
-}) as unknown as NextRequest;
+const createMockRequest = (headers: Record<string, string> = {}) =>
+  ({
+    headers: {
+      get: jest.fn((name: string) => headers[name.toLowerCase()] || null),
+    },
+  }) as unknown as NextRequest;
 ```
 
 ## エラーテストパターン
 
 ### 1. 認証エラー
+
 - 無効なトークン
 - 期限切れトークン
 - 不正な形式
 
 ### 2. バリデーションエラー
+
 - 不正なデータ形式
 - 必須フィールドの欠如
 - 型不一致
 
 ### 3. システムエラー
+
 - データベース接続エラー
 - 外部サービスエラー
 - 予期しない例外
@@ -265,11 +290,13 @@ const createMockRequest = (headers: Record<string, string> = {}) => ({
 ## パフォーマンス指標
 
 ### テスト実行時間
+
 - **全テスト**: < 5秒
 - **個別ファイル**: < 1秒
 - **カバレッジ付き**: < 10秒
 
 ### カバレッジ目標
+
 - **Statements**: 100%
 - **Branches**: 100%
 - **Functions**: 100%
@@ -278,10 +305,11 @@ const createMockRequest = (headers: Record<string, string> = {}) => ({
 ## CI/CD 統合
 
 ### GitHub Actions
+
 ```yaml
 - name: Run Library Tests
   run: npm test src/lib/__tests__
-  
+
 - name: Upload Coverage
   uses: codecov/codecov-action@v3
   with:
@@ -289,6 +317,7 @@ const createMockRequest = (headers: Record<string, string> = {}) => ({
 ```
 
 ### 品質ゲート
+
 - テストカバレッジ: 100%必須
 - 全テスト通過: 必須
 - Lint エラー: ゼロ必須
@@ -298,18 +327,21 @@ const createMockRequest = (headers: Record<string, string> = {}) => ({
 ### よくある問題
 
 #### 1. TextEncoder/TextDecoder エラー
+
 ```bash
 # 解決策: jest.setup.ts でpolyfillを設定
 Object.assign(global, { TextDecoder, TextEncoder });
 ```
 
 #### 2. JWT モックエラー
+
 ```bash
 # 解決策: jest.setup.ts でjoseライブラリをモック化
 jest.mock('jose');
 ```
 
 #### 3. NextResponse モックエラー
+
 ```bash
 # 解決策: テストファイル内でNextResponseをモック化
 jest.mock('next/server');
@@ -318,16 +350,19 @@ jest.mock('next/server');
 ### デバッグ方法
 
 #### 詳細ログ出力
+
 ```bash
 npm test -- --verbose src/lib/__tests__
 ```
 
 #### 特定テストのデバッグ
+
 ```bash
 npm test -- --testNamePattern="特定のテスト名"
 ```
 
 #### カバレッジの詳細確認
+
 ```bash
 npm test -- --coverage --coverageDirectory=coverage-lib src/lib/__tests__
 ```
@@ -335,12 +370,14 @@ npm test -- --coverage --coverageDirectory=coverage-lib src/lib/__tests__
 ## 継続的改善
 
 ### 今後の予定
+
 - [ ] E2Eテストとの統合
 - [ ] パフォーマンステストの追加
 - [ ] 視覚的回帰テストの導入
 - [ ] APIコントラクトテストの統合
 
 ### メトリクス監視
+
 - テスト実行時間の推移
 - カバレッジの変動
 - 失敗率の追跡
