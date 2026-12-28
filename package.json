@@ -17,7 +17,7 @@
     "submit-check": "bun scripts/submit-check.mjs"
   },
   "dependencies": {
-    "@biomejs/biome": "^2.6.11",
+    "@biomejs/biome": "^2.6.12",
     "@heroui/react": "^3.2.9",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
